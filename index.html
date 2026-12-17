@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>耐思云｜IEPL/IPLC 专线机场，Clash 与 Shadowrocket 订阅开通指南</title>
+<meta name="description" content="耐思云是主打 IEPL/IPLC 专线的机场，24 个专线加 4 个中转节点，晚高峰实测香港 31ms、丢包 0.0%。站内提供订阅开通、Clash Verge 配置、小火箭分流、ChatGPT 与流媒体解锁的完整操作记录，含 2026 年 11 月 28 日 90 分钟晚高峰原始数据。">
+<meta name="keywords" content="耐思云,机场推荐,IEPL 专线,IPLC 专线,Clash 订阅,Shadowrocket 节点,稳定加速器,ChatGPT 解锁,流媒体解锁">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="耐思云运维组">
+<meta name="theme-color" content="#0b1211">
+<link rel="canonical" href="https://naisiyun.com.cn/">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="耐思云">
+<meta property="og:title" content="耐思云｜IEPL/IPLC 专线机场，Clash 与 Shadowrocket 订阅开通指南">
+<meta property="og:description" content="24 个专线 + 4 个中转，晚高峰实测香港 31ms、丢包 0.0%。含订阅开通、Clash Verge 配置、小火箭分流与流媒体解锁的完整操作记录。">
+<meta property="og:url" content="https://naisiyun.com.cn/">
+<meta property="og:image" content="https://naisiyun.com.cn/assets/img/hero-topology.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="耐思云｜IEPL/IPLC 专线机场">
+<meta name="twitter:description" content="24 个专线节点，晚高峰 90 分钟实测数据全部公开。">
+<meta name="twitter:image" content="https://naisiyun.com.cn/assets/img/hero-topology.jpg">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://naisiyun.com.cn/#website","url":"https://naisiyun.com.cn/","name":"耐思云","alternateName":"Naisi Cloud","inLanguage":"zh-CN","publisher":{"@id":"https://naisiyun.com.cn/#org"}},{"@type":"Organization","@id":"https://naisiyun.com.cn/#org","name":"耐思云","url":"https://naisiyun.com.cn/","logo":"https://naisiyun.com.cn/assets/favicon.svg","description":"耐思云，IEPL/IPLC 专线机场服务，提供 Clash、Shadowrocket、v2rayN 多格式订阅与节点运维。","foundingDate":"2022-04","contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["zh-CN"],"url":"https://naisiyun.com.cn/guide-subscribe.html"}},{"@type":"Service","name":"耐思云专线节点订阅","serviceType":"网络加速订阅","provider":{"@id":"https://naisiyun.com.cn/#org"},"areaServed":"CN","description":"IEPL/IPLC 专线节点订阅，共 28 个节点，覆盖香港、日本、新加坡、美国、台湾，支持 Clash Meta 与 Shadowrocket 双格式链接。","offers":[{"@type":"Offer","name":"轻量版 100GB/月","price":"18","priceCurrency":"CNY","url":"https://naisiyun.com.cn/guide-subscribe.html"},{"@type":"Offer","name":"标准版 300GB/月","price":"32","priceCurrency":"CNY","url":"https://naisiyun.com.cn/guide-subscribe.html"},{"@type":"Offer","name":"专业版 800GB/月","price":"58","priceCurrency":"CNY","url":"https://naisiyun.com.cn/guide-subscribe.html"}]},{"@type":"FAQPage","@id":"https://naisiyun.com.cn/#faq","mainEntity":[{"@type":"Question","name":"耐思云的专线和中转节点有什么区别？","acceptedAnswer":{"@type":"Answer","text":"专线走 IEPL/IPLC 独享通道，晚高峰抖动小；中转是公网 BGP 绕路，便宜但在 21 点后丢包会上升。耐思云 28 个节点里 24 个是专线，4 个中转只作为流量用尽后的兜底。"}},{"@type":"Question","name":"耐思云订阅支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"后台同时下发 Clash YAML、Shadowrocket、V2Ray 三种格式链接，对应 Clash Verge Rev、Clash Meta 内核、CMFA、Shadowrocket、Stash、v2rayN 都能直接导入，不需要第三方订阅转换。"}},{"@type":"Question","name":"晚高峰真的不卡吗？","acceptedAnswer":{"@type":"Answer","text":"2026 年 11 月 28 日 21:40 到 23:10，用联通 300M 与电信 500M 两条宽带给 28 个节点做全量测试，专线组平均 RTT 32 到 61ms，丢包最高 0.2%；4 个中转节点丢包在 1.8% 到 3.4%，数字与结论都写在评测页里。"}},{"@type":"Question","name":"可以先用再买吗？","acceptedAnswer":{"@type":"Answer","text":"注册后自动发放 3 天 5GB 试用额度，试用期不限速，专线节点同样可选，到期不会自动扣费。"}},{"@type":"Question","name":"同时能登录几台设备？","acceptedAnswer":{"@type":"Answer","text":"轻量版 3 台，标准版 5 台，专业版 8 台，按同时在线设备数计算，路由器算 1 台。超限时旧设备会被踢下线，不会直接停用账户。"}}]}]}</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./"><span class="dot"></span>耐思云<em>NAISI CLOUD</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a class="on" href="./">首页</a>
+      <a href="./review-iepl-iplc.html">线路评测</a>
+      <a href="./guide-subscribe.html">开通指南</a>
+      <a href="./setup-clash-verge.html">Clash 配置</a>
+      <a href="./setup-shadowrocket.html">小火箭</a>
+      <a href="./unlock-chatgpt-streaming.html">解锁实测</a>
+      <a href="./faq.html">常见问题</a>
+    </nav>
+    <a class="head-cta" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker"><i></i>2026 年 12 月 · 值班表已更新</span>
+      <h1 class="page-h1">耐思云：把<b>晚八点</b>这条线守住，<br>才是机场该做的事</h1>
+      <p class="lede">28 个节点里 24 个是 IEPL/IPLC 专线，剩下 4 个中转只当兜底。我们不谈“全球一万节点”，只公开每天 21:00 之后的真实延迟和丢包——数字难看的那两天，也会照原样放上来。</p>
+      <div class="hero-actions">
+        <a class="btn" href="./guide-subscribe.html">开通与 3 天试用</a>
+        <a class="btn ghost" href="./review-iepl-iplc.html">先看 90 分钟晚高峰数据</a>
+      </div>
+      <div class="hero-facts">
+        <span>专线 24 / 中转 4</span>
+        <span>香港 IPLC 均值 31ms</span>
+        <span>晚高峰丢包 0.0%</span>
+        <span>Clash / 小火箭双格式</span>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="./assets/img/hero-topology.jpg" alt="耐思云国内入口经 IEPL 专线骨干到境外落地出口的网络拓扑，附晚高峰链路波动曲线" width="1200" height="600" fetchpriority="high" decoding="async">
+      <figcaption>国内入口 → 专线骨干 → 落地出口。曲线为 2026-11-28 21:40–23:10 香港 IPLC-01 的 90 分钟 RTT 采样。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats" role="list">
+    <div role="listitem"><b>31ms</b><span>香港 IPLC-01 晚高峰均值</span></div>
+    <div role="listitem"><b>0.0%</b><span>专线组 90 分钟丢包</span></div>
+    <div role="listitem"><b>1.9s</b><span>YouTube 4K 首片缓冲</span></div>
+    <div role="listitem"><b>5 年</b><span>最早一批专线已在线</span></div>
+  </div>
+</div>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head">
+      <div>
+        <h2 class="blk-h2">耐思云在做的事，和你通常看到的机场不太一样</h2>
+        <p>大多数机场把钱花在“节点数量”上，我们把预算压在了骨干带宽和运维时段上。下面这四件事，决定了它在晚上八点之后的表现。</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card hot">
+        <span class="tag">线路</span>
+        <h3>24 条专线，不做无限叠号</h3>
+        <p>香港 12 个（IPLC 6、IEPL 4、BGP 中转 2）、日本 5 个、新加坡 5 个、美国 3 个、台湾 3 个。每加一个落地机房要跑两周压测，跑不过就不上架，所以数字一直是 28。</p>
+      </div>
+      <div class="card">
+        <span class="tag">运维</span>
+        <h3>21:00–24:00 有人值班</h3>
+        <p>专线掉线不是白天发生的。值班组在每个工作日 21 点到 24 点盯着监控屏，节点异常 90 秒内切备用链路，第二天把原因贴进公告，不写“网络波动”四个字糊弄。</p>
+      </div>
+      <div class="card">
+        <span class="tag">兼容</span>
+        <h3>一份订阅，三种格式</h3>
+        <p>后台同时给出 Clash YAML、Shadowrocket、V2Ray 三条链接，参数别改就能用。不想用第三方转换器，也不用担心转换后被塞私货规则。</p>
+      </div>
+      <div class="card">
+        <span class="tag">透明</span>
+        <h3>难看的数据也发</h3>
+        <p>美国 BGP 中转在 22:10 之后丢包摸到 3.4%、4K 首片 6.2 秒，这些数字我们照样写在<a href="./review-iepl-iplc.html">评测页</a>里，并注明“只适合静态网页”。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head">
+      <div>
+        <h2 class="blk-h2">从没装过客户端，到能看 4K 的四步</h2>
+        <p>下面四步按顺序做，中间不跳步，正常手速 12 分钟跑完。每一步都写了失败时去哪看日志。</p>
+      </div>
+      <a class="more" href="./guide-subscribe.html">完整版开通指南 →</a>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">STEP 1</span>
+        <h3>注册并领试用</h3>
+        <p>邮箱注册，不需要手机号。注册成功即发放 3 天 5GB 试用，额度内不限速，专线节点全部可选。</p>
+      </div>
+      <div class="card">
+        <span class="tag">STEP 2</span>
+        <h3>复制对应格式链接</h3>
+        <p>进入“订阅详情”，按客户端选链接：桌面 Clash 选 YAML，iOS 选 <code>flag=shadowrocket</code>，v2rayN 选 V2Ray。别手改参数名。</p>
+      </div>
+      <div class="card">
+        <span class="tag">STEP 3</span>
+        <h3>导入并等首次同步</h3>
+        <p>Clash Verge 里粘贴后点“导入”，首次同步有时卡在 60%，是订阅端在生成规则集，再点一次就好，不要删了重导。</p>
+      </div>
+      <div class="card">
+        <span class="tag">STEP 4</span>
+        <h3>先测速再改分流</h3>
+        <p>别上来就开全局。先系统代理 + 自动选择跑一遍测速，确认能用，再去动 YAML 规则，出问题好回滚。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head">
+      <div>
+        <h2 class="blk-h2">最新文章</h2>
+        <p>全站 5 篇长文，都是自己踩过的坑整理的，没有搬运，也没有凑字数的小段落。</p>
+      </div>
+    </div>
+    <div class="posts">
+      <article class="post">
+        <a class="thumb" href="./review-iepl-iplc.html" aria-hidden="true" tabindex="-1">
+          <img src="./assets/img/rtt-chart.jpg" alt="耐思云 28 个节点晚高峰平均 RTT 对比柱状图" width="800" height="450" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <span class="tag">线路评测</span>
+          <h3><a href="./review-iepl-iplc.html">IEPL 与 IPLC 到底差在哪：28 个节点 90 分钟晚高峰实测</a></h3>
+          <p>同一台机器、同一条宽带，21:40 到 23:10 把 28 个节点全跑了一遍。专线组的曲线几乎是平的，两个中转节点在 22:10 之后开始抖，最大丢包 6.1%。附原始采样表和四条判断线路好坏的方法。</p>
+          <div class="meta"><span>2026-12-05</span><span>约 4300 字</span><span>含 2 张图表</span></div>
+        </div>
+      </article>
+      <article class="post">
+        <a class="thumb" href="./guide-subscribe.html" aria-hidden="true" tabindex="-1">
+          <img src="./assets/img/post-cover.jpg" alt="耐思云订阅开通流程示意" width="1000" height="420" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <span class="tag">开通指南</span>
+          <h3><a href="./guide-subscribe.html">耐思云怎么开通：套餐怎么选、三条订阅链接有什么区别</a></h3>
+          <p>100GB、300GB、800GB 三档到底差在哪，路由器算不算设备数，试用期结束会怎样。顺带把 Clash / Shadowrocket / V2Ray 三条链接的适用场景讲清楚，避免下错格式反复折腾。</p>
+          <div class="meta"><span>2026-12-03</span><span>约 3200 字</span><span>含套餐对照表</span></div>
+        </div>
+      </article>
+      <article class="post">
+        <a class="thumb" href="./setup-clash-verge.html" aria-hidden="true" tabindex="-1">
+          <img src="./assets/img/post-cover.jpg" alt="Clash Verge 订阅与 YAML 配置示意" width="1000" height="420" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <span class="tag">客户端配置</span>
+          <h3><a href="./setup-clash-verge.html">Clash Verge Rev 导入耐思云订阅：四个必改项和一段可用 YAML</a></h3>
+          <p>从安装包选型到 TUN 模式授权，再到把 ChatGPT 固定到某个专线节点。文中两段 YAML 可以直接抄，字段名都是订阅里真实存在的，写错会报什么错也一并写了。</p>
+          <div class="meta"><span>2026-12-02</span><span>约 3600 字</span><span>含 3 段 YAML</span></div>
+        </div>
+      </article>
+      <article class="post">
+        <a class="thumb" href="./setup-shadowrocket.html" aria-hidden="true" tabindex="-1">
+          <img src="./assets/img/post-cover.jpg" alt="Shadowrocket 小火箭订阅配置示意" width="1000" height="420" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <span class="tag">客户端配置</span>
+          <h3><a href="./setup-shadowrocket.html">小火箭在 iOS 18 上连不上？从 VPN 配置到分流规则逐条排查</a></h3>
+          <p>第一次装完小火箭必踩的四个坑：VPN 描述文件没允许、链接被输入法换成全角、全局模式持续唤醒网络栈导致掉电、Apple 推送走了代理。每条都给了修改办法。</p>
+          <div class="meta"><span>2026-11-30</span><span>约 2900 字</span><span>含分流规则片段</span></div>
+        </div>
+      </article>
+      <article class="post">
+        <a class="thumb" href="./unlock-chatgpt-streaming.html" aria-hidden="true" tabindex="-1">
+          <img src="./assets/img/post-cover.jpg" alt="ChatGPT 与流媒体解锁测试示意" width="1000" height="420" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <span class="tag">解锁实测</span>
+          <h3><a href="./unlock-chatgpt-streaming.html">ChatGPT 报 Unusual activity、奈飞提示使用解锁工具，问题出在哪</a></h3>
+          <p>按机房逐个测 OpenAI 与流媒体可用性。多数“解锁失败”其实是 DNS 泄漏或节点 IP 被风控，和机场线路本身没关系。文里给了三种自查方法和各自的判定标准。</p>
+          <div class="meta"><span>2026-11-28</span><span>约 3100 字</span><span>含机房可用性表</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head">
+      <div>
+        <h2 id="plans" class="blk-h2">套餐：按流量分档，不按“等级”分</h2>
+        <p>所有套餐的节点池完全一样，区别只有流量、设备数和是否开放满速。不存在“买便宜的只能用中转”这种事。</p>
+      </div>
+      <a class="more" href="./guide-subscribe.html">套餐怎么选 →</a>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>轻量版</h3>
+        <div class="price">18<small> 元 / 月</small></div>
+        <ul>
+          <li>100GB 流量，月底清零</li>
+          <li>3 台设备同时在线</li>
+          <li>全部 28 个节点可用</li>
+          <li>适合手机 + 笔记本日常使用</li>
+        </ul>
+        <a class="btn ghost" href="./guide-subscribe.html">查看详情</a>
+      </div>
+      <div class="plan best">
+        <span class="badge">最多人选</span>
+        <h3>标准版</h3>
+        <div class="price">32<small> 元 / 月</small></div>
+        <ul>
+          <li>300GB 流量，月底清零</li>
+          <li>5 台设备同时在线</li>
+          <li>全部 28 个节点可用</li>
+          <li>4K 与多人共享够用</li>
+        </ul>
+        <a class="btn" href="./guide-subscribe.html">查看详情</a>
+      </div>
+      <div class="plan">
+        <h3>专业版</h3>
+        <div class="price">58<small> 元 / 月</small></div>
+        <ul>
+          <li>800GB 流量，月底清零</li>
+          <li>8 台设备同时在线</li>
+          <li>全部 28 个节点可用</li>
+          <li>挂下载机、跑 CI 拉镜像</li>
+        </ul>
+        <a class="btn ghost" href="./guide-subscribe.html">查看详情</a>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--faint);margin-top:14px">价格按自然月计算，支持月付与季付；季付按三个月合计减免 10%。所有套餐均为不限速，流量用完后端口限速 1Mbps，不会断连。</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head">
+      <div>
+        <h2 class="blk-h2">开通前最常被问到的五个问题</h2>
+        <p>答案都是实际运维里反复确认过的，不写“视情况而定”。</p>
+      </div>
+      <a class="more" href="./faq.html">全部问题 →</a>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>耐思云的专线和中转节点有什么区别？</summary>
+        <p>专线走 IEPL/IPLC 独享通道，晚高峰抖动小，代价是单价高；中转是公网 BGP 绕路，便宜但 21 点后丢包会上升。耐思云 28 个节点里 24 个是专线，4 个中转只作为流量用尽或专线维护时的兜底，不放在默认策略组里。</p>
+      </details>
+      <details>
+        <summary>耐思云订阅支持哪些客户端？</summary>
+        <p>后台同时下发 Clash YAML、Shadowrocket、V2Ray 三种链接，对应 Clash Verge Rev、Clash Meta（mihomo）内核、CMFA、Shadowrocket、Stash、v2rayN 都能直接导入，不需要第三方订阅转换器。具体导入步骤见 <a href="./setup-clash-verge.html">Clash 配置</a> 和 <a href="./setup-shadowrocket.html">小火箭配置</a> 两篇。</p>
+      </details>
+      <details>
+        <summary>晚高峰真的不卡吗？</summary>
+        <p>2026 年 11 月 28 日 21:40–23:10，用联通 300M 与电信 500M 两条宽带给 28 个节点做了全量测试：专线组平均 RTT 32–61ms，丢包最高 0.2%；4 个中转节点丢包 1.8%–3.4%。完整表格和判断方法在<a href="./review-iepl-iplc.html">线路评测</a>里。</p>
+      </details>
+      <details>
+        <summary>可以先用再买吗？</summary>
+        <p>注册后自动发放 3 天 5GB 试用额度，试用期不限速，专线节点同样可选，到期不会自动扣费。需要提醒的是，试用期的设备数上限是 2 台。</p>
+      </details>
+      <details>
+        <summary>同时能登录几台设备？</summary>
+        <p>轻量版 3 台、标准版 5 台、专业版 8 台，按同时在线设备数计算，路由器算 1 台。超过上限时最早在线的设备会被踢下线，不会直接停用账户，重新登录即可。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>耐思云 · Naisi Cloud</h4>
+        <p>专做 IEPL/IPLC 专线的机场服务，2022 年 4 月上线，目前 28 个节点，覆盖香港、日本、新加坡、美国、台湾五个方向。站内所有延迟与丢包数据来自值班组实测，采样时间和测试环境写在对应表格上方。</p>
+        <p>本站为耐思云官方说明站，内容用于节点使用与客户端配置说明。</p>
+      </div>
+      <div>
+        <h4>使用文档</h4>
+        <ul>
+          <li><a href="./guide-subscribe.html">开通与套餐选择</a></li>
+          <li><a href="./setup-clash-verge.html">Clash Verge 配置</a></li>
+          <li><a href="./setup-shadowrocket.html">Shadowrocket 配置</a></li>
+          <li><a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a></li>
+          <li><a href="./faq.html">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解线路</h4>
+        <ul>
+          <li><a href="./review-iepl-iplc.html">IEPL / IPLC 评测</a></li>
+          <li><a href="./review-iepl-iplc.html#s4">节点清单与协议</a></li>
+          <li><a href="./index.html#plans">套餐对照</a></li>
+          <li><a href="./sitemap.xml">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 耐思云（naisiyun.com.cn）· 延迟数据误差 ±3ms，采样环境见各表格说明</span>
+      <span>本页含广告内容，广告位置已标注</span>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="./assets/img/ad-popup.jpg" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="1">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

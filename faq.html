@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>耐思云常见问题：设备数、试用、流量规则与服务承诺</title>
+<meta name="description" content="耐思云使用中真正会被问到的 18 个问题：同时在线设备怎么算、试用到期会不会扣费、流量用尽后的限速规则、节点故障多久恢复、公告为什么写原因、退款怎么处理。答案基于实际运维规则，不用“视情况而定”糊弄。">
+<meta name="keywords" content="耐思云常见问题,机场设备数,机场试用,机场退款,节点故障恢复,流量用尽限速">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="耐思云运维组">
+<meta name="theme-color" content="#0b1211">
+<link rel="canonical" href="https://naisiyun.com.cn/faq.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="耐思云">
+<meta property="og:title" content="耐思云常见问题：设备数、试用、流量规则与服务承诺">
+<meta property="og:description" content="18 个实际运维中被反复问到的问题，答案基于真实规则。">
+<meta property="og:url" content="https://naisiyun.com.cn/faq.html">
+<meta property="og:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+<meta property="article:published_time" content="2026-11-26T11:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-06T20:10:00+08:00">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"同时在线设备数怎么算","acceptedAnswer":{"@type":"Answer","text":"按同一时刻在线设备的独立标识计算，不是按登录次数累积。手机、平板、电脑各算 1 台；浏览器里再开一个客户端的网页版不算第二台。超过上限时，最早在线的设备会被踢下线，其余设备不受影响，被踢的那台重新登录即可。"}},{"@type":"Question","name":"路由器算几台","acceptedAnswer":{"@type":"Answer","text":"算 1 台。在 OpenWrt 等固件里导入订阅后，家里所有设备都通过这台路由器出去，对服务端来说只有一个连接源。这是三档套餐里最划算的用法。前提是路由器性能撑得住——百元级老款 CPU 跑 mihomo 会吃满，反而把内网也拖慢。"}},{"@type":"Question","name":"能在几台设备上共用同一个账号","acceptedAnswer":{"@type":"Answer","text":"轻量版 3 台、标准版 5 台、专业版 8 台。注意是“同时在线”，不是“总共绑定”。出门带笔记本和手机，回家用台式机，只要不同时三台在线，轻量版也够。"}},{"@type":"Question","name":"令牌泄露怎么办","acceptedAnswer":{"@type":"Answer","text":"订阅详情页右上角有重置按钮，点完旧令牌立即失效。重置不影响剩余流量和到期时间，也不需要额外付费。重新在客户端里粘贴新链接即可，注意所有已经导入过的设备都要换一次。"}},{"@type":"Question","name":"试用期是怎么赠送的","acceptedAnswer":{"@type":"Answer","text":"注册完成后自动发放，3 天 5GB，从注册时间开始计时 72 小时。不需要绑定任何支付方式，所以到期不会产生订单，也不会自动扣费。试用期的设备上限是 2 台。"}},{"@type":"Question","name":"试用期想直接转正怎么办","acceptedAnswer":{"@type":"Answer","text":"随时可以付款升级，已使用的流量不清零，剩余天数按比例折算进新套餐。换算规则是按天折算，不足一天按一天算。"}},{"@type":"Question","name":"流量用完会不会断网","acceptedAnswer":{"@type":"Answer","text":"不会。端口限速到 1Mbps，网页和聊天还能用，视频会卡。月初零点自动重置，无需操作。如果月中就快用完，可以在订阅详情页看到实时用量，是按小时更新的。"}},{"@type":"Question","name":"可以退款吗","acceptedAnswer":{"@type":"Answer","text":"首次购买的月付套餐，7 天内且已用流量不超过 10GB 可以申请全额退款。超过 10GB 或者已经是续费订单的，按剩余天数比例退。季付订单按整季折算剩余天数。退款原路返回，一般 1 到 3 个工作日到账。"}},{"@type":"Question","name":"价格调整会通知吗","acceptedAnswer":{"@type":"Answer","text":"会提前 30 天在站内公告，并给所有在期用户发邮件。已经付款的周期内不涨价，从下一次续费周期开始生效。"}},{"@type":"Question","name":"节点故障多久恢复","acceptedAnswer":{"@type":"Answer","text":"分两级。一级是链路切换，值班时段（工作日 21:00–24:00）要求 90 秒内切到备用链路，用户侧表现是短暂断连后恢复；二级是彻底修复，视故障性质而定，光纤中断类通常 2 到 6 小时，机房电力类看上游机房的进度。"}},{"@type":"Question","name":"为什么公告要写具体原因","acceptedAnswer":{"@type":"Answer","text":"因为“网络波动”四个字对用户没有任何价值。每次故障后 24 小时内，运维组会发布一条包含时间点、受影响节点、故障环节、处理动作和后续改进的公告。历史公告可以在账号后台的公告栏里查到全部记录。"}},{"@type":"Question","name":"专线也会坏吗","acceptedAnswer":{"@type":"Answer","text":"会。专线的优势是不受国际出口拥塞影响，不代表不会中断。光纤被挖断、机房断电、上游设备故障，这些都会发生。判断一家服务商是否可靠，看的是恢复时长和公告质量，不是“从不故障”。"}},{"@type":"Question","name":"晚高峰到底有多稳","acceptedAnswer":{"@type":"Answer","text":"2026 年 11 月 28 日 21:40–23:10 的 90 分钟测试里，专线组平均 RTT 31–61ms，丢包最高 0.2%，最大瞬时 RTT 只比均值高 10ms 左右。完整数据、测试环境和判断方法见 线路评测 。"}},{"@type":"Question","name":"支持哪些客户端","acceptedAnswer":{"@type":"Answer","text":"Clash Verge Rev、Clash Meta（mihomo）内核、ClashX Meta、Stash、Clash Meta for Android、Shadowrocket、v2rayN、NekoBox 都能直接导入。后台同时下发 Clash YAML、Shadowrocket、V2Ray 三种格式，不需要第三方订阅转换。"}},{"@type":"Question","name":"导入后节点全红","acceptedAnswer":{"@type":"Answer","text":"先查系统时间。时间偏差超过 2 分钟，REALITY 握手会直接失败，表现为全部节点不可用。第二步查是不是手动设了 HTTP_PROXY 环境变量，和 TUN 模式一起开会形成环路。第三步才是查订阅是否过期。详细步骤见 Clash 配置 和 小火箭配置 。"}},{"@type":"Question","name":"ChatGPT 打不开是谁的问题","acceptedAnswer":{"@type":"Answer","text":"先做三步自查：确认出口 IP 归属、查 DNS 是否泄漏、换机房复测。换机房能恢复说明是 IP 段被风控，换哪个机房都不行说明在浏览器环境或账号本身。判断标准写在 解锁自查 里。"}},{"@type":"Question","name":"能不能提供 IPv6","acceptedAnswer":{"@type":"Answer","text":"目前专线节点只下发 A 记录，不支持 IPv6 出站。客户端里建议关闭 IPv6，否则浏览器可能优先尝试没有路由的地址，表现为页面转圈很久才打开。"}},{"@type":"Question","name":"可以自己改规则吗","acceptedAnswer":{"@type":"Answer","text":"可以。Clash 系客户端支持覆写，只写要改的部分，合并进订阅即可。注意策略组名必须和订阅里的完全一致，写错会报 proxy group not found 并回滚到上一个可用配置。"}},{"@type":"Question","name":"三个数字记住就够","acceptedAnswer":{"@type":"Answer","text":"90 秒切换链路 24 小时出书面原因 7 天内可申请退款"}}]},{"@type":"WebPage","name":"耐思云常见问题","inLanguage":"zh-CN","dateModified":"2026-12-06T20:10:00+08:00","publisher":{"@type":"Organization","name":"耐思云"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://naisiyun.com.cn/"},{"@type":"ListItem","position":2,"name":"常见问题","item":"https://naisiyun.com.cn/faq.html"}]}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./"><span class="dot"></span>耐思云<em>NAISI CLOUD</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./review-iepl-iplc.html">线路评测</a>
+      <a href="./guide-subscribe.html">开通指南</a>
+      <a href="./setup-clash-verge.html">Clash 配置</a>
+      <a href="./setup-shadowrocket.html">小火箭</a>
+      <a href="./unlock-chatgpt-streaming.html">解锁实测</a>
+      <a class="on" href="./faq.html">常见问题</a>
+    </nav>
+    <a class="head-cta" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</header>
+
+<main class="article">
+<div class="wrap">
+<p class="crumb"><a href="./">首页</a> / <a href="./faq.html">常见问题</a></p>
+<div class="article-layout">
+<article class="article-main">
+
+<h1 class="a-h1">耐思云常见问题：设备数、试用、流量规则与服务承诺</h1>
+<div class="a-meta">
+  <span>2026-11-26 发布</span><span>2026-12-06 更新</span><span>阅读约 9 分钟</span><span>作者：耐思云运维组</span>
+</div>
+
+<p>这页整理的是工单里真正被反复问到的内容，按主题分成四组。每一条都能给出明确答案的就不写“视情况而定”，拿不准的会写清判断依据，让你自己能判断。</p>
+
+<h2 id="s1">一、账号与设备</h2>
+<h3>同时在线设备数怎么算</h3>
+<p>按同一时刻在线设备的独立标识计算，不是按登录次数累积。手机、平板、电脑各算 1 台；浏览器里再开一个客户端的网页版不算第二台。超过上限时，最早在线的设备会被踢下线，其余设备不受影响，被踢的那台重新登录即可。</p>
+<h3>路由器算几台</h3>
+<p>算 1 台。在 OpenWrt 等固件里导入订阅后，家里所有设备都通过这台路由器出去，对服务端来说只有一个连接源。这是三档套餐里最划算的用法。前提是路由器性能撑得住——百元级老款 CPU 跑 mihomo 会吃满，反而把内网也拖慢。</p>
+<h3>能在几台设备上共用同一个账号</h3>
+<p>轻量版 3 台、标准版 5 台、专业版 8 台。注意是“同时在线”，不是“总共绑定”。出门带笔记本和手机，回家用台式机，只要不同时三台在线，轻量版也够。</p>
+<h3>令牌泄露怎么办</h3>
+<p>订阅详情页右上角有重置按钮，点完旧令牌立即失效。重置不影响剩余流量和到期时间，也不需要额外付费。重新在客户端里粘贴新链接即可，注意所有已经导入过的设备都要换一次。</p>
+
+<h2 id="s2">二、试用与计费</h2>
+<h3>试用期是怎么赠送的</h3>
+<p>注册完成后自动发放，3 天 5GB，从注册时间开始计时 72 小时。不需要绑定任何支付方式，所以到期不会产生订单，也不会自动扣费。试用期的设备上限是 2 台。</p>
+<h3>试用期想直接转正怎么办</h3>
+<p>随时可以付款升级，已使用的流量不清零，剩余天数按比例折算进新套餐。换算规则是按天折算，不足一天按一天算。</p>
+<h3>流量用完会不会断网</h3>
+<p>不会。端口限速到 1Mbps，网页和聊天还能用，视频会卡。月初零点自动重置，无需操作。如果月中就快用完，可以在订阅详情页看到实时用量，是按小时更新的。</p>
+<h3>可以退款吗</h3>
+<p>首次购买的月付套餐，7 天内且已用流量不超过 10GB 可以申请全额退款。超过 10GB 或者已经是续费订单的，按剩余天数比例退。季付订单按整季折算剩余天数。退款原路返回，一般 1 到 3 个工作日到账。</p>
+<h3>价格调整会通知吗</h3>
+<p>会提前 30 天在站内公告，并给所有在期用户发邮件。已经付款的周期内不涨价，从下一次续费周期开始生效。</p>
+
+<h2 id="s3">三、线路与服务质量</h2>
+<h3>节点故障多久恢复</h3>
+<p>分两级。一级是链路切换，值班时段（工作日 21:00–24:00）要求 90 秒内切到备用链路，用户侧表现是短暂断连后恢复；二级是彻底修复，视故障性质而定，光纤中断类通常 2 到 6 小时，机房电力类看上游机房的进度。</p>
+<h3>为什么公告要写具体原因</h3>
+<p>因为“网络波动”四个字对用户没有任何价值。每次故障后 24 小时内，运维组会发布一条包含时间点、受影响节点、故障环节、处理动作和后续改进的公告。历史公告可以在账号后台的公告栏里查到全部记录。</p>
+<h3>专线也会坏吗</h3>
+<p>会。专线的优势是不受国际出口拥塞影响，不代表不会中断。光纤被挖断、机房断电、上游设备故障，这些都会发生。判断一家服务商是否可靠，看的是恢复时长和公告质量，不是“从不故障”。</p>
+<h3>晚高峰到底有多稳</h3>
+<p>2026 年 11 月 28 日 21:40–23:10 的 90 分钟测试里，专线组平均 RTT 31–61ms，丢包最高 0.2%，最大瞬时 RTT 只比均值高 10ms 左右。完整数据、测试环境和判断方法见<a href="./review-iepl-iplc.html">线路评测</a>。</p>
+
+<h2 id="s4">四、配置与技术</h2>
+<h3>支持哪些客户端</h3>
+<p>Clash Verge Rev、Clash Meta（mihomo）内核、ClashX Meta、Stash、Clash Meta for Android、Shadowrocket、v2rayN、NekoBox 都能直接导入。后台同时下发 Clash YAML、Shadowrocket、V2Ray 三种格式，不需要第三方订阅转换。</p>
+<h3>导入后节点全红</h3>
+<p>先查系统时间。时间偏差超过 2 分钟，REALITY 握手会直接失败，表现为全部节点不可用。第二步查是不是手动设了 <code>HTTP_PROXY</code> 环境变量，和 TUN 模式一起开会形成环路。第三步才是查订阅是否过期。详细步骤见<a href="./setup-clash-verge.html">Clash 配置</a>和<a href="./setup-shadowrocket.html">小火箭配置</a>。</p>
+<h3>ChatGPT 打不开是谁的问题</h3>
+<p>先做三步自查：确认出口 IP 归属、查 DNS 是否泄漏、换机房复测。换机房能恢复说明是 IP 段被风控，换哪个机房都不行说明在浏览器环境或账号本身。判断标准写在<a href="./unlock-chatgpt-streaming.html">解锁自查</a>里。</p>
+<h3>能不能提供 IPv6</h3>
+<p>目前专线节点只下发 A 记录，不支持 IPv6 出站。客户端里建议关闭 IPv6，否则浏览器可能优先尝试没有路由的地址，表现为页面转圈很久才打开。</p>
+<h3>可以自己改规则吗</h3>
+<p>可以。Clash 系客户端支持覆写，只写要改的部分，合并进订阅即可。注意策略组名必须和订阅里的完全一致，写错会报 <code>proxy group not found</code> 并回滚到上一个可用配置。</p>
+
+<h2 id="s5">五、找不到答案时</h2>
+<p>如果上面没有覆盖你的问题，可以在账号后台提交工单。写工单时附三样东西，处理会快很多：客户端名称与版本号、你正在用的节点名、以及出现问题时的时间点。有条件的话把客户端日志一起带上，日志位置在各客户端的设置页能直接打开。</p>
+<p>工作时间内的工单一般两小时内回复，非工作时间按值班表处理，故障类优先。</p>
+
+<div class="cta-box">
+  <h3>问题解决了，还没开通？</h3>
+  <p>3 天 5GB 试用，专线全量节点可选，到期不扣费。</p>
+  <a class="btn" href="./guide-subscribe.html">领取试用</a>
+</div>
+
+<div class="related">
+  <h2>继续往下读</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">开通</span><h3><a href="./guide-subscribe.html">开通流程与订阅链接说明</a></h3><p>套餐差异、格式选择、令牌重置。</p></div>
+    <div class="card"><span class="tag">评测</span><h3><a href="./review-iepl-iplc.html">28 节点晚高峰 90 分钟实测</a></h3><p>专线和中转的完整数据与判断方法。</p></div>
+    <div class="card"><span class="tag">解锁</span><h3><a href="./unlock-chatgpt-streaming.html">ChatGPT 与流媒体自查</a></h3><p>分清 IP 风控、DNS 泄漏与浏览器指纹。</p></div>
+  </div>
+</div>
+
+</article>
+
+<aside class="sidebar">
+  <div class="sbox">
+    <h3>问题分组</h3>
+    <ol>
+      <li><a href="#s1">账号与设备</a></li>
+      <li><a href="#s2">试用与计费</a></li>
+      <li><a href="#s3">线路与服务质量</a></li>
+      <li><a href="#s4">配置与技术</a></li>
+      <li><a href="#s5">找不到答案</a></li>
+    </ol>
+  </div>
+  <div class="sbox">
+    <h3>三个数字记住就够</h3>
+    <p>90 秒切换链路<br>24 小时出书面原因<br>7 天内可申请退款</p>
+  </div>
+  <div class="sbox">
+    <h3>下一步</h3>
+    <a class="btn" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>耐思云 · Naisi Cloud</h4>
+        <p>专做 IEPL/IPLC 专线的机场服务，目前 28 个节点。站内延迟与丢包数据来自值班组实测，采样时间和测试环境写在对应表格上方。</p>
+      </div>
+      <div>
+        <h4>使用文档</h4>
+        <ul>
+          <li><a href="./guide-subscribe.html">开通与套餐选择</a></li>
+          <li><a href="./setup-clash-verge.html">Clash Verge 配置</a></li>
+          <li><a href="./setup-shadowrocket.html">Shadowrocket 配置</a></li>
+          <li><a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解线路</h4>
+        <ul>
+          <li><a href="./review-iepl-iplc.html">IEPL / IPLC 评测</a></li>
+          <li><a href="./faq.html">常见问题</a></li>
+          <li><a href="./sitemap.xml">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 耐思云（naisiyun.com.cn）</span>
+      <span>本页含广告内容，广告位置已标注</span>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="./assets/img/ad-popup.jpg" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

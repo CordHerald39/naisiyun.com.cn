@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小火箭 iOS 18 连不上？Shadowrocket 订阅与分流逐条排查</title>
+<meta name="description" content="Shadowrocket 在 iOS 18 上第一次连接必踩的四个坑：VPN 描述文件没授权、订阅链接被输入法换成全角、全局模式持续唤醒网络栈导致掉电、Apple 推送走了代理。每条都给了判定方法和修改步骤，附可用的分流规则片段与节点数上限说明。">
+<meta name="keywords" content="Shadowrocket 教程,小火箭订阅,iOS 18 VPN 配置,小火箭分流规则,小火箭掉电,小火箭节点">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="耐思云运维组">
+<meta name="theme-color" content="#0b1211">
+<link rel="canonical" href="https://naisiyun.com.cn/setup-shadowrocket.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="耐思云">
+<meta property="og:title" content="小火箭在 iOS 18 上连不上？从 VPN 配置到分流规则逐条排查">
+<meta property="og:description" content="第一次装完 Shadowrocket 必踩的四个坑，以及每条对应的修改办法。">
+<meta property="og:url" content="https://naisiyun.com.cn/setup-shadowrocket.html">
+<meta property="og:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+<meta property="article:published_time" content="2026-11-30T16:20:00+08:00">
+<meta property="article:modified_time" content="2026-12-05T21:10:00+08:00">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "小火箭在 iOS 18 上连不上？从 VPN 配置到分流规则逐条排查",
+      "datePublished": "2026-11-30T16:20:00+08:00",
+      "dateModified": "2026-12-05T21:10:00+08:00",
+      "author": {"@type": "Organization", "name": "耐思云运维组"},
+      "publisher": {"@type": "Organization", "name": "耐思云"},
+      "inLanguage": "zh-CN",
+      "articleSection": "客户端配置",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naisiyun.com.cn/setup-shadowrocket.html"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://naisiyun.com.cn/"},
+        {"@type": "ListItem", "position": 2, "name": "小火箭配置", "item": "https://naisiyun.com.cn/setup-shadowrocket.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./"><span class="dot"></span>耐思云<em>NAISI CLOUD</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./review-iepl-iplc.html">线路评测</a>
+      <a href="./guide-subscribe.html">开通指南</a>
+      <a href="./setup-clash-verge.html">Clash 配置</a>
+      <a class="on" href="./setup-shadowrocket.html">小火箭</a>
+      <a href="./unlock-chatgpt-streaming.html">解锁实测</a>
+      <a href="./faq.html">常见问题</a>
+    </nav>
+    <a class="head-cta" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</header>
+
+<main class="article">
+<div class="wrap">
+<p class="crumb"><a href="./">首页</a> / <a href="./setup-shadowrocket.html">小火箭配置</a> / iOS 18</p>
+<div class="article-layout">
+<article class="article-main">
+
+<h1 class="a-h1">小火箭在 iOS 18 上连不上？从 VPN 配置到分流规则逐条排查</h1>
+<div class="a-meta">
+  <span>2026-11-30 发布</span><span>2026-12-05 更新</span><span>阅读约 10 分钟</span><span>作者：耐思云运维组</span>
+</div>
+
+<p>iOS 上的代理工具里，Shadowrocket 仍然是顺手的那一个，原因是它的分流配置能直接在 App 里改，不用连电脑。但 iOS 18 之后，系统对 VPN 描述文件和后台网络的管理变严了，第一次安装的人十个里有七个会在“连上了但没网”这一步卡住。下面按发生顺序拆开讲。</p>
+
+<h2 id="s1">一、第一次安装：先把描述文件允许了</h2>
+<p>小火箭第一次点连接时，系统会弹一次“需要添加 VPN 配置”，必须点允许。这一步如果点了不允许，App 里看起来一切正常，顶部开关也能拨，但系统层面根本没建立隧道，所以任何网页都打不开。</p>
+<p>判断方法很简单：看状态栏左上角或右上角有没有出现 VPN 图标。没有图标就是描述文件没装上。修复路径：设置 → 通用 → VPN 与设备管理 → 检查是否有 Shadowrocket 的条目。没有的话，卸载 App 重装是唯一可靠的办法，重启手机没用。</p>
+<div class="warn"><b>注意：</b>企业管控的 iPhone（公司发放的设备）可能直接禁止添加 VPN 配置，这种情况下任何客户端都装不上，不要在小火箭里反复折腾。</div>
+
+<h2 id="s2">二、订阅导入：全角字符是最常见的元凶</h2>
+<p>小火箭导入订阅的方式是：右上角 <code>+</code> → 类型选 <code>Subscribe</code> → 粘贴链接 → 保存。保存后下拉刷新一次，节点列表应该出现 28 行。没出现或者只出现几行，先检查三件事：</p>
+<ul>
+  <li><strong>链接里有没有空格</strong>。从浏览器复制时经常带上首尾空格，粘贴后肉眼看不见，但服务端会当成非法令牌。</li>
+  <li><strong>有没有被输入法换成全角</strong>。<code>&amp;</code> 变成 <code>＆</code>、<code>?</code> 变成 <code>？</code>，是最隐蔽的一种错误。把链接先粘到备忘录看一眼字符形状。</li>
+  <li><strong>格式对不对</strong>。电脑上复制来的 <code>flag=clash</code> 链接在小火箭里也能导入，但会丢掉一些字段。iOS 上请用 <code>flag=shadowrocket</code> 那条，具体区别见<a href="./guide-subscribe.html">开通指南</a>。</li>
+</ul>
+<p>导入成功后，订阅行右侧会显示节点数和到期时间。如果你看到“更新”按钮旁边一直转圈，通常只是网络在等，换个网络环境再点一次。</p>
+
+<h2 id="s3">三、连上了但没网：先分清是哪种没网</h2>
+<p>“没网”分两种，判断依据能省下大量时间。</p>
+<table class="tb">
+  <thead><tr><th>现象</th><th>说明</th><th>方向</th></tr></thead>
+  <tbody>
+    <tr><td>微信也发不出消息</td><td>隧道建立了，但节点不可用</td><td>换节点，检查订阅是否过期</td></tr>
+    <tr><td>微信正常，浏览器打不开外网</td><td>分流规则把浏览器流量误判成直连</td><td>检查“全局路由”设置</td></tr>
+    <tr><td>所有 App 都正常，只有某个 App 不行</td><td>该 App 走的是自有协议或被规则直连</td><td>给该域名加 PROXY 规则</td></tr>
+    <tr><td>只有 Safari 不行</td><td>iCloud 私密代理与系统代理冲突</td><td>设置 → Apple ID → iCloud → 私密代理关闭</td></tr>
+  </tbody>
+</table>
+<p>最后一条是 iOS 18 之后才变多的。iCloud 私密中继会和第三方 VPN 抢隧道，表现是 Safari 一直空白页，其他 App 正常。关掉私密中继立刻恢复，不需要重装任何东西。</p>
+
+<h2 id="s4">四、全局路由别长期挂在“全局”</h2>
+<p>小火箭首页的“全局路由”有四个选项：配置、代理、直连、全局。很多教程让你选“全局”，图省事，结果两个问题一起来。</p>
+<h3>问题一：待机掉电</h3>
+<p>全局模式下所有连接都进隧道，包括系统后台的推送通道。iOS 的整个网络协议栈会被持续唤醒，实测 iPhone 15 Pro 一晚上待机掉电从 3% 涨到 11%。改成“配置”模式之后，普通推送走直连，掉电回到 3% 左右。</p>
+<h3>问题二：部分国内 App 变慢</h3>
+<p>国内 App 的服务器如果在规则里没匹配到，全局模式下会被送到境外再绕回来，延迟直接翻倍。视频类 App 表现最明显，开屏广告要等三秒。</p>
+<p>正确做法是选“配置”，然后让规则来决定。耐思云下发的配置已经内置了常见的国内域名直连规则，一般够用。</p>
+
+<h2 id="s5">五、自己加规则：三段最实用的</h2>
+<p>小火箭的规则可以在“配置”页编辑，也可以从 URL 导入远程配置。下面三段是实际用下来最值得手工加的。</p>
+
+<h3>1. Apple 推送走直连</h3>
+<pre><code><span class="cm"># 推送与系统服务不应走节点</span>
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+DOMAIN-SUFFIX,gateway.icloud.com,DIRECT
+DOMAIN-SUFFIX,mzstatic.com,DIRECT
+IP-CIDR,17.0.0.0/8,DIRECT,no-resolve</code></pre>
+<p>最后一条把 Apple 自有网段整体放行。不放的话，App Store 下载会在隧道里走一遍，速度受节点带宽限制，几百兆的更新能等一晚上。</p>
+
+<h3>2. 局域网不走代理</h3>
+<pre><code>IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+DOMAIN-SUFFIX,local,DIRECT</code></pre>
+<p>不加这几条，家里 NAS、投影仪、路由管理页都会从境外绕回来访问，经常直接超时。</p>
+
+<h3>3. AI 服务指定节点</h3>
+<pre><code>DOMAIN-SUFFIX,openai.com,耐思云-新加坡-IPLC-03
+DOMAIN-SUFFIX,chatgpt.com,耐思云-新加坡-IPLC-03
+DOMAIN-SUFFIX,claude.ai,耐思云-美国-IPLC-02
+FINAL,PROXY</code></pre>
+<p>节点名称要与订阅里显示的完全一致，包括中间那个连字符。小火箭的策略名不区分大小写，但连字符必须写对，写错会静默落到 FINAL。</p>
+
+<h2 id="s6">六、节点数与电量：两个被夸大的问题</h2>
+<p>经常有人担心“节点太多会不会卡”。小火箭本身对订阅里的节点数量没有硬性上限，但同时启用超过 60 个节点时，下拉切换列表会明显顿一下。耐思云 28 个节点远没到这个量级；如果你自己又叠加了别的订阅，建议给不同订阅的节点加前缀分组，便于排除问题。</p>
+<p>电量方面，真正耗电的不是节点数量，而是“全局模式 + 长时间前台视频”。测过三种组合：全局模式待机一晚 11%、配置模式待机一晚 3%、配置模式看两小时 1080p 视频掉 22%。差别主要在待机，所以日常建议留配置模式。</p>
+
+<div class="cta-box">
+  <h3>需要一个能直接导入的小火箭订阅</h3>
+  <p>耐思云后台提供 <code>flag=shadowrocket</code> 专用链接，28 个节点，24 条专线可选。新注册 3 天 5GB 试用。</p>
+  <a class="btn" href="./guide-subscribe.html">领取试用看节点清单</a>
+</div>
+
+<h2 id="s7">七、还连不上时，按这个顺序试</h2>
+<ol>
+  <li>换一个节点，优先换不同方向的（香港换日本），判断是不是单节点问题；</li>
+  <li>关掉小火箭，用 Wi-Fi 打开任意网页，确认手机本身有网；</li>
+  <li>关掉“iCloud 私密代理”，确认 Safari 恢复；</li>
+  <li>删除订阅重新导入一次，注意用 <code>flag=shadowrocket</code> 那条；</li>
+  <li>设置 → 通用 → 传输或还原 iPhone → 还原 → 还原网络设置（会清掉 Wi-Fi 密码，其他数据不受影响）；</li>
+  <li>最后才考虑重装 App。App Store 上的账号如果切换过，重装前先确认能用原账号下载，否则会变成要重新购买。</li>
+</ol>
+<p>按这个顺序走，90% 的问题在前三步就能定位。<a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a>里还有一类“连得上但打不开特定网站”的情况，那是另一套排查思路。</p>
+
+<div class="related">
+  <h2>继续往下读</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">开通</span><h3><a href="./guide-subscribe.html">耐思云开通与订阅链接说明</a></h3><p>三条链接格式差异与令牌重置。</p></div>
+    <div class="card"><span class="tag">配置</span><h3><a href="./setup-clash-verge.html">Clash Verge Rev 四个必改项</a></h3><p>桌面端的导入、TUN 与 YAML 覆写。</p></div>
+    <div class="card"><span class="tag">评测</span><h3><a href="./review-iepl-iplc.html">28 个节点晚高峰实测</a></h3><p>专线和中转在 90 分钟里差多少。</p></div>
+  </div>
+</div>
+
+</article>
+
+<aside class="sidebar">
+  <div class="sbox">
+    <h3>本文目录</h3>
+    <ol>
+      <li><a href="#s1">描述文件授权</a></li>
+      <li><a href="#s2">订阅导入与全角字符</a></li>
+      <li><a href="#s3">分清哪种没网</a></li>
+      <li><a href="#s4">别长期挂全局</a></li>
+      <li><a href="#s5">三段实用规则</a></li>
+      <li><a href="#s6">节点数与电量</a></li>
+      <li><a href="#s7">排查顺序</a></li>
+    </ol>
+  </div>
+  <div class="sbox">
+    <h3>环境说明</h3>
+    <p>基于 iPhone 15 Pro / iOS 18.2 + Shadowrocket 2.2.68 实测；iPadOS 18 与 macOS 版步骤基本一致。</p>
+  </div>
+  <div class="sbox">
+    <h3>下一步</h3>
+    <a class="btn" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>耐思云 · Naisi Cloud</h4>
+        <p>专做 IEPL/IPLC 专线的机场服务，目前 28 个节点。站内延迟与丢包数据来自值班组实测，采样时间和测试环境写在对应表格上方。</p>
+      </div>
+      <div>
+        <h4>使用文档</h4>
+        <ul>
+          <li><a href="./guide-subscribe.html">开通与套餐选择</a></li>
+          <li><a href="./setup-clash-verge.html">Clash Verge 配置</a></li>
+          <li><a href="./setup-shadowrocket.html">Shadowrocket 配置</a></li>
+          <li><a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解线路</h4>
+        <ul>
+          <li><a href="./review-iepl-iplc.html">IEPL / IPLC 评测</a></li>
+          <li><a href="./faq.html">常见问题</a></li>
+          <li><a href="./sitemap.xml">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 耐思云（naisiyun.com.cn）</span>
+      <span>本页含广告内容，广告位置已标注</span>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="./assets/img/ad-popup.jpg" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

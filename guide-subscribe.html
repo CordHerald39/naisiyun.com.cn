@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>耐思云开通指南：套餐怎么选、Clash 与小火箭三条订阅链接的区别</title>
+<meta name="description" content="耐思云注册到能用的完整流程：100GB / 300GB / 800GB 三档套餐差在哪、路由器算不算设备、3 天试用怎么领。附 Clash YAML、Shadowrocket、V2Ray 三条订阅链接的适用场景与参数说明，避免下错格式反复重导。">
+<meta name="keywords" content="耐思云开通,机场套餐选择,Clash 订阅链接,Shadowrocket 订阅,v2rayN 导入,机场试用">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="耐思云运维组">
+<meta name="theme-color" content="#0b1211">
+<link rel="canonical" href="https://naisiyun.com.cn/guide-subscribe.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="耐思云">
+<meta property="og:title" content="耐思云开通指南：套餐怎么选、三条订阅链接的区别">
+<meta property="og:description" content="从注册到跑通的完整流程，含套餐对照表与订阅链接参数说明。">
+<meta property="og:url" content="https://naisiyun.com.cn/guide-subscribe.html">
+<meta property="og:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+<meta property="article:published_time" content="2026-12-03T09:40:00+08:00">
+<meta property="article:modified_time" content="2026-12-06T11:15:00+08:00">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "耐思云账号开通与订阅获取流程",
+      "description": "从注册、领取试用、选择套餐到复制订阅链接并导入客户端的完整步骤。",
+      "totalTime": "PT12M",
+      "tool": [{"@type": "HowToTool", "name": "Clash Verge Rev 或 Shadowrocket"}, {"@type": "HowToTool", "name": "耐思云订阅链接"}],
+      "step": [
+        {"@type": "HowToStep", "position": 1, "name": "邮箱注册", "text": "用常用邮箱注册，不需要手机号，注册成功即发放 3 天 5GB 试用额度。"},
+        {"@type": "HowToStep", "position": 2, "name": "选择套餐", "text": "按每月流量与同时在线设备数选档：轻量版 100GB/3 台、标准版 300GB/5 台、专业版 800GB/8 台，节点池完全一致。"},
+        {"@type": "HowToStep", "position": 3, "name": "复制对应格式订阅", "text": "进入订阅详情页，桌面 Clash 复制 YAML 链接，iOS 复制 flag=shadowrocket 链接，v2rayN 复制 V2Ray 链接。"},
+        {"@type": "HowToStep", "position": 4, "name": "导入客户端并刷新", "text": "在客户端新增订阅并粘贴链接，首次同步可能停在 60%，再点一次更新即可。"},
+        {"@type": "HowToStep", "position": 5, "name": "测速验收", "text": "先开系统代理跑测速，确认可用后再开启 TUN 或修改分流规则。"}
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "耐思云怎么开通：套餐怎么选、三条订阅链接有什么区别",
+      "datePublished": "2026-12-03T09:40:00+08:00",
+      "dateModified": "2026-12-06T11:15:00+08:00",
+      "author": {"@type": "Organization", "name": "耐思云运维组"},
+      "publisher": {"@type": "Organization", "name": "耐思云"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naisiyun.com.cn/guide-subscribe.html"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://naisiyun.com.cn/"},
+        {"@type": "ListItem", "position": 2, "name": "开通指南", "item": "https://naisiyun.com.cn/guide-subscribe.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://naisiyun.com.cn/assets/img/post-cover.jpg">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./"><span class="dot"></span>耐思云<em>NAISI CLOUD</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./review-iepl-iplc.html">线路评测</a>
+      <a class="on" href="./guide-subscribe.html">开通指南</a>
+      <a href="./setup-clash-verge.html">Clash 配置</a>
+      <a href="./setup-shadowrocket.html">小火箭</a>
+      <a href="./unlock-chatgpt-streaming.html">解锁实测</a>
+      <a href="./faq.html">常见问题</a>
+    </nav>
+    <a class="head-cta" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</header>
+
+<main class="article">
+<div class="wrap">
+<p class="crumb"><a href="./">首页</a> / <a href="./guide-subscribe.html">开通指南</a> / 套餐与订阅</p>
+<div class="article-layout">
+<article class="article-main">
+
+<h1 class="a-h1">耐思云怎么开通：套餐怎么选、三条订阅链接有什么区别</h1>
+<div class="a-meta">
+  <span>2026-12-03 发布</span><span>2026-12-06 更新</span><span>阅读约 11 分钟</span><span>作者：耐思云运维组</span>
+</div>
+
+<p>客服后台被问得最多的两个问题，一个是“我该买哪档”，另一个是“为什么我的订阅导入后节点是空的”。前者是选购问题，后者基本都出在链接格式上——三条链接长得差不多，用途完全不同。这篇把两件事一次说清楚。</p>
+
+<h2 id="s1">一、先领试用，再决定买不买</h2>
+<p>顺序别搞反。注册完先别急着付款，试用额度是自动发放的，3 天 5GB，专线节点同样可选，不限速。拿到额度之后做三件事就够了：</p>
+<ul>
+  <li>在晚高峰（21:00 之后）用你平时最常用的那个服务跑一下，比如视频网站的 4K、或者远程桌面；</li>
+  <li>在你家的宽带上测一次，不要在公司测，两条宽带的国际出口质量可能差很远；</li>
+  <li>确认你的设备能装上客户端——老版本的 Windows 7 或者 iOS 14 会有兼容问题，先确认再付款。</li>
+</ul>
+<div class="note"><b>试用期的两个限制：</b>同时在线设备上限 2 台；流量 5GB，用完之后不会断开，而是限速 1Mbps，可以继续用来判断线路稳定性。</div>
+
+<h2 id="s2">二、三档套餐的真实差别只有三行</h2>
+<p>很多机场会用“节点等级”做出价格差，比如便宜的只能连中转。耐思云没有这么做：<strong>三档套餐的节点池完全一样</strong>，都是 28 个节点、都是不限速。区别只有以下三行。</p>
+<table class="tb">
+  <thead><tr><th>套餐</th><th>月流量</th><th>同时在线设备</th><th>月付价格</th><th>适合谁</th></tr></thead>
+  <tbody>
+    <tr><td>轻量版</td><td>100GB</td><td>3 台</td><td>18 元</td><td>手机 + 一台电脑，日常网页与 1080p 视频</td></tr>
+    <tr><td>标准版</td><td>300GB</td><td>5 台</td><td>32 元</td><td>家里两三个人共用，经常看 4K</td></tr>
+    <tr><td>专业版</td><td>800GB</td><td>8 台</td><td>58 元</td><td>挂下载机、跑 CI 拉镜像、多人共享</td></tr>
+  </tbody>
+</table>
+
+<h3>流量怎么估：一千兆不是一千分钟</h3>
+<p>按实际经验给个粗略换算：一集 45 分钟的 1080p 视频约 0.7–1.1GB，2160p 约 2.5–3.5GB；刷社交媒体一小时 200–400MB；远程桌面开会一小时 0.5–0.8GB；拉一个 Docker 镜像动辄 1GB 起。你要是每周看两三次 4K，标准版差不多刚好；要是家里有下载机，直接上专业版，别算。</p>
+
+<h3>路由器算一台设备</h3>
+<p>这点要提前说：在路由器上刷 OpenWrt 并导入订阅，整个家庭网络都通过一台路由器出去，那么在服务端看来只占 1 个设备名额。这是三档套餐里性价比最高的用法，但前提是路由器本身撑得住——老款百元路由跑 mihomo 会把 CPU 吃满，反而拖慢速度。</p>
+
+<h3>流量用完了会怎样</h3>
+<p>不会断连，端口限速到 1Mbps，网页能用、视频会卡。月初自动重置，无需手动操作。季付三个月合计减免 10%，年付暂不开放。</p>
+
+<h2 id="s3">三、订阅详情页里的三条链接</h2>
+<p>付款之后进“订阅详情”，会看到三条链接。它们由同一个令牌生成，区别只在末尾的 <code>flag</code> 参数决定下发什么格式。选错格式不会报错，只会导入一堆客户端读不懂的节点。</p>
+<table class="tb">
+  <thead><tr><th>链接类型</th><th>末尾参数</th><th>适用客户端</th><th>导入后能改什么</th></tr></thead>
+  <tbody>
+    <tr><td>Clash YAML</td><td><code>flag=clash</code></td><td>Clash Verge Rev、Clash Meta、ClashX Meta、CMFA、Stash</td><td>规则、策略组、DNS，可整体覆写</td></tr>
+    <tr><td>Shadowrocket</td><td><code>flag=shadowrocket</code></td><td>Shadowrocket（iOS / iPadOS / macOS）</td><td>分流规则可在 App 内二次编辑</td></tr>
+    <tr><td>V2Ray</td><td><code>flag=v2ray</code></td><td>v2rayN、NekoBox、v2rayNG</td><td>只能逐节点，不支持策略组</td></tr>
+    <tr><td>mihomo 增强</td><td><code>flag=meta</code></td><td>Clash Meta 内核的进阶用法</td><td>额外下发 <code>udp-relay-mode</code> 与 sniff 段</td></tr>
+  </tbody>
+</table>
+<p>链接的完整形状是这样的：</p>
+<pre><code>https://sub.naisiyun.example/api/v1/client/subscribe?token=你的令牌&amp;flag=clash</code></pre>
+<p>三个提醒。第一，<strong>令牌等同于密码</strong>，贴到任何公共地方前先作废重置，重置按钮在订阅详情页右上角。第二，不要手改参数名，比如把 <code>flag</code> 写成 <code>type</code>，服务端会静默忽略并返回默认 YAML。第三，有些浏览器会把 <code>&amp;</code> 后面的内容当成锚点截断，复制后用记事本看一眼长度，少了就是被吃了。</p>
+
+<h2 id="s4">四、从零到能用的五步</h2>
+<div class="steps">
+  <div class="step"><div class="n">1</div><div>
+    <h3>邮箱注册</h3>
+    <p>用你常用的邮箱，QQ 邮箱和 Gmail 都行，不要用临时邮箱——找回订阅令牌要用它。注册页不需要手机号。</p>
+  </div></div>
+  <div class="step"><div class="n">2</div><div>
+    <h4>收邮件激活</h4>
+    <p>激活邮件通常在 30 秒内到达，没收到先看垃圾箱，仍没有就点重发。同 IP 一小时内重发超过 5 次会被临时限流。</p>
+  </div></div>
+  <div class="step"><div class="n">3</div><div>
+    <h4>选套餐或继续试用</h4>
+    <p>试用额度自注册时间起计时 72 小时。期间随时可以付款升级，已用流量不清零，剩余天数按比例折算。</p>
+  </div></div>
+  <div class="step"><div class="n">4</div><div>
+    <h4>复制对应格式的链接</h4>
+    <p>看上面那张表。电脑上用 Clash 就复制 YAML，iPhone 上用小火箭就复制 <code>flag=shadowrocket</code>。</p>
+  </div></div>
+  <div class="step"><div class="n">5</div><div>
+    <h4>导入并刷新一次</h4>
+    <p>首次同步偶尔停在 60%，那是订阅端在生成规则集。再点一次更新即可，别删了重导，删了要重新等。</p>
+  </div></div>
+</div>
+
+<div class="cta-box">
+  <h3>准备好开始了吗</h3>
+  <p>3 天 5GB 试用，专线全量节点可选，不限速，到期自动结束不扣费。</p>
+  <a class="btn" href="./setup-clash-verge.html">接着看：Clash Verge 导入步骤</a>
+  <a class="btn ghost" href="./review-iepl-iplc.html">或者先读线路评测</a>
+</div>
+
+<h2 id="s5">五、新手最容易卡住的四个地方</h2>
+<h3>1. 导入成功但节点显示超时</h3>
+<p>先看本地时间。系统时间偏差超过 2 分钟，REALITY 的握手会直接失败，表现为全部节点红色。Windows 上打开“时间和语言”→ 立即同步，iOS 上是自动的，除非你手动关过。</p>
+
+<h3>2. 只有部分节点超时</h3>
+<p>大概率是你的宽带对该方向的国际出口在拥塞，而不是节点坏了。换一个方向试（比如香港不行就试日本），如果别的方向正常，就是出口问题，过几十分钟会自己恢复。</p>
+
+<h3>3. 订阅更新提示 403</h3>
+<p>令牌失效或链接被截断。重新复制一次完整链接；如果仍然 403，去订阅页重置令牌再复制。</p>
+
+<h3>4. 客户端里出现重复节点</h3>
+<p>同一个订阅被导入了两次。在客户端订阅列表里删掉多余那条，注意删的时候别把唯一的删了，否则要重新粘贴链接。</p>
+
+<h2 id="s6">六、退订与停机</h2>
+<p>月付套餐到期不自动续费，需要手动再付。连续 30 天未续费的账号，订阅令牌会在第 31 天失效，此时如果重新购买，需要在订阅详情页点“重新生成”。账号本身不会被删除，历史订单保留。有任何账单问题，可以在站内提交工单，工作时间内一般两小时内回复。</p>
+
+<div class="related">
+  <h2>继续往下读</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">配置</span><h3><a href="./setup-clash-verge.html">Clash Verge Rev 导入耐思云订阅的四个必改项</a></h3><p>安装包选择、TUN 授权、YAML 手改，附可复制片段。</p></div>
+    <div class="card"><span class="tag">配置</span><h3><a href="./setup-shadowrocket.html">小火箭在 iOS 18 上连不上？逐条排查</a></h3><p>VPN 描述文件、全角字符、掉电与推送域名。</p></div>
+    <div class="card"><span class="tag">问题</span><h3><a href="./faq.html">耐思云常见问题汇总</a></h3><p>设备数、试用、故障公告与恢复时长承诺。</p></div>
+  </div>
+</div>
+
+</article>
+
+<aside class="sidebar">
+  <div class="sbox">
+    <h3>本文目录</h3>
+    <ol>
+      <li><a href="#s1">先领试用</a></li>
+      <li><a href="#s2">三档套餐差异</a></li>
+      <li><a href="#s3">三条订阅链接</a></li>
+      <li><a href="#s4">从零到能用五步</a></li>
+      <li><a href="#s5">新手四个坑</a></li>
+      <li><a href="#s6">退订与停机</a></li>
+    </ol>
+  </div>
+  <div class="sbox">
+    <h3>一句话建议</h3>
+    <p>不确定买哪档，先用轻量版跑一个月。28 个节点三档一模一样，不够用再升，差价按比例补。</p>
+  </div>
+  <div class="sbox">
+    <h3>下一步</h3>
+    <a class="btn" href="./setup-clash-verge.html">Clash Verge 配置教程</a>
+  </div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>耐思云 · Naisi Cloud</h4>
+        <p>专做 IEPL/IPLC 专线的机场服务，目前 28 个节点。站内延迟与丢包数据来自值班组实测，采样时间和测试环境写在对应表格上方。</p>
+      </div>
+      <div>
+        <h4>使用文档</h4>
+        <ul>
+          <li><a href="./guide-subscribe.html">开通与套餐选择</a></li>
+          <li><a href="./setup-clash-verge.html">Clash Verge 配置</a></li>
+          <li><a href="./setup-shadowrocket.html">Shadowrocket 配置</a></li>
+          <li><a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解线路</h4>
+        <ul>
+          <li><a href="./review-iepl-iplc.html">IEPL / IPLC 评测</a></li>
+          <li><a href="./faq.html">常见问题</a></li>
+          <li><a href="./sitemap.xml">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 耐思云（naisiyun.com.cn）</span>
+      <span>本页含广告内容，广告位置已标注</span>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="./assets/img/ad-popup.jpg" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

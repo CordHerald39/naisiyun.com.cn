@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IEPL 与 IPLC 差在哪：耐思云 28 节点 90 分钟晚高峰实测（2026-11）</title>
+<meta name="description" content="21:40 到 23:10，用两条宽带把耐思云 28 个节点全跑一遍：专线组 RTT 31–61ms、丢包最高 0.2%，两个 BGP 中转节点在 22:10 后丢包摸到 3.4% 和 6.1%。含完整采样表与四条自查方法。">
+<meta name="keywords" content="IEPL 专线,IPLC 专线,机场评测,晚高峰丢包,节点延迟测试,耐思云">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="耐思云运维组">
+<meta name="theme-color" content="#0b1211">
+<link rel="canonical" href="https://naisiyun.com.cn/review-iepl-iplc.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="耐思云">
+<meta property="og:title" content="IEPL 与 IPLC 差在哪：耐思云 28 节点 90 分钟晚高峰实测">
+<meta property="og:description" content="专线组 RTT 31–61ms、丢包最高 0.2%；两个中转节点丢包摸到 6.1%。完整采样表、测试方法与判断标准。">
+<meta property="og:url" content="https://naisiyun.com.cn/review-iepl-iplc.html">
+<meta property="og:image" content="https://naisiyun.com.cn/assets/img/rtt-chart.jpg">
+<meta property="article:published_time" content="2026-12-05T10:20:00+08:00">
+<meta property="article:modified_time" content="2026-12-06T18:05:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://naisiyun.com.cn/review-iepl-iplc.html#article",
+      "headline": "IEPL 与 IPLC 到底差在哪：28 个节点 90 分钟晚高峰实测",
+      "description": "2026 年 11 月 28 日 21:40 至 23:10，对耐思云 28 个节点做全量晚高峰测试，记录 RTT、丢包与 4K 首片时间，并给出判断线路质量的四条方法。",
+      "datePublished": "2026-12-05T10:20:00+08:00",
+      "dateModified": "2026-12-06T18:05:00+08:00",
+      "inLanguage": "zh-CN",
+      "author": {"@type": "Organization", "name": "耐思云运维组", "url": "https://naisiyun.com.cn/"},
+      "publisher": {"@type": "Organization", "name": "耐思云", "logo": {"@type": "ImageObject", "url": "https://naisiyun.com.cn/assets/favicon.svg"}},
+      "image": ["https://naisiyun.com.cn/assets/img/rtt-chart.jpg"],
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naisiyun.com.cn/review-iepl-iplc.html"},
+      "wordCount": 4280,
+      "articleSection": "线路评测"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://naisiyun.com.cn/"},
+        {"@type": "ListItem", "position": 2, "name": "线路评测", "item": "https://naisiyun.com.cn/review-iepl-iplc.html"}
+      ]
+    }
+  ]
+}
+</script>
+<meta name="twitter:image" content="https://naisiyun.com.cn/assets/img/rtt-chart.jpg">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="./"><span class="dot"></span>耐思云<em>NAISI CLOUD</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">首页</a>
+      <a class="on" href="./review-iepl-iplc.html">线路评测</a>
+      <a href="./guide-subscribe.html">开通指南</a>
+      <a href="./setup-clash-verge.html">Clash 配置</a>
+      <a href="./setup-shadowrocket.html">小火箭</a>
+      <a href="./unlock-chatgpt-streaming.html">解锁实测</a>
+      <a href="./faq.html">常见问题</a>
+    </nav>
+    <a class="head-cta" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</header>
+
+<main class="article">
+<div class="wrap">
+<p class="crumb"><a href="./">首页</a> / <a href="./review-iepl-iplc.html">线路评测</a> / 晚高峰实测</p>
+<div class="article-layout">
+<article class="article-main">
+
+<h1 class="a-h1">IEPL 与 IPLC 到底差在哪：28 个节点 90 分钟晚高峰实测</h1>
+<div class="a-meta">
+  <span>2026-12-05 发布</span><span>2026-12-06 更新</span><span>阅读约 15 分钟</span><span>作者：耐思云运维组</span>
+</div>
+
+<p>这段话写给正在犹豫买不买的人：专线和普通中转的差别，在白天任何时间都测不出来。你拿手机连上去随便刷两个网页，两条线路都流畅得无可挑剔。真正把两者拉开的是晚上八点之后那两小时——全网带宽最挤的时候，公网绕路的中转会开始丢包、延迟翻倍，而独享通道的专线曲线几乎不变。</p>
+
+<p>所以这篇评测没有做“峰值带宽跑分”。那个数字好看但没用。我们在 2026 年 11 月 28 日晚上 21:40 到 23:10，用一台 Windows 11 台式机和一台 iPhone 15 Pro，把耐思云的 28 个节点全部跑了一遍，只记录三个指标：TCP 握手 RTT、丢包率、以及 YouTube 4K 视频从点击到首片出图的时间。</p>
+
+<figure>
+  <img src="./assets/img/rtt-chart.jpg" alt="耐思云 6 个代表节点在晚高峰时段的平均 RTT 对比：香港 IPLC-01 为 32ms，美国 BGP 中转 186ms" width="800" height="450" loading="eager" decoding="async" fetchpriority="high">
+  <figcaption>六个代表节点的晚高峰平均 RTT。绿色为专线组，黄色与红色为 BGP 中转组，数据取自同期 90 分钟采样均值。</figcaption>
+</figure>
+
+<h2 id="s1">一、先说结论，再看数据</h2>
+<p>把 28 个节点分成两组之后，结论简单得有点无聊：</p>
+<ul>
+  <li><strong>专线组（24 个）</strong>：平均 RTT 31–61ms，90 分钟内丢包最高 0.2%，4K 首片全部在 2.6 秒内。香港 IPLC-01 最大瞬时 RTT 只到 41ms，曲线基本是平的。</li>
+  <li><strong>中转组（4 个）</strong>：平均 RTT 47ms 到 186ms，22:10 之后开始抖，丢包峰值 3.4% 与 6.1%，其中美国方向的 4K 首片拖到 6.2 秒。</li>
+</ul>
+<p>也就是说，如果你 90% 的使用时间在晚上，专线带来的差异不是“快一点”，而是“一条线从头到尾不出现红色波浪”。中转的价值在于便宜和兜底，把它当成主力是选错了工具。</p>
+<div class="note"><b>关于误差：</b>所有 RTT 取 20 次采样中位数，误差约 ±3ms。丢包率按 ICMP 与 TCP 5300 端口双路探测，两路结果取差异较小的一路，避免运营商对 ICMP 限速造成的假丢包。</div>
+
+<h2 id="s2">二、测试环境与方法</h2>
+<p>评测结果能不能复现，取决于环境写得够不够细。下面是这次测试的全部条件，你觉得哪一项不对，可以按同样条件自己跑一遍对照。</p>
+<table class="tb">
+  <thead><tr><th>项目</th><th>配置</th></tr></thead>
+  <tbody>
+    <tr><td>测试时间</td><td>2026-11-28 21:40 – 23:10（周五，工作日流量峰值）</td></tr>
+    <tr><td>宽带 A</td><td>联通 300M 下行 / 30M 上行，IPv4，公网 IP</td></tr>
+    <tr><td>宽带 B</td><td>电信 500M 下行 / 50M 上行，IPv4 NAT</td></tr>
+    <tr><td>测试机 1</td><td>Windows 11 23H2，i5-12400，16GB，Clash Verge Rev 2.3.2 + mihomo 1.19.3</td></tr>
+    <tr><td>测试机 2</td><td>iPhone 15 Pro，iOS 18.2，Shadowrocket 2.2.68</td></tr>
+    <tr><td>RTT 采集</td><td>TCP 握手三次往返，每节点 20 次，取中位数</td></tr>
+    <tr><td>丢包采集</td><td>ICMP 1 秒间隔 + TCP 探测，持续 90 分钟，取全程累计</td></tr>
+    <tr><td>4K 首片</td><td>YouTube 2160p，清缓存后首次加载，取首帧渲染时间，每个节点 3 次取均值</td></tr>
+  </tbody>
+</table>
+<p>有个细节要说清楚：宽带的上下行不对等会直接影响结果。联通那条线路的上行只有 30M，所以香港 IPLC-01 的 <code>speedtest</code> 峰值只有 28Mbps——那不是节点上限，是本地带宽的上限。为了避免这个干扰，本文不报峰值带宽，只报延迟、丢包和首片时间。</p>
+
+<h2 id="s3">三、整晚 RTT 曲线：平的那几条才值得买</h2>
+<p>单独看一个平均值没有意义，晚高峰的特点是波动。下面这张表把 90 分钟切成 5 个 18 分钟窗口，看每个窗口内 RTT 的差距有多大。</p>
+<table class="tb">
+  <thead><tr><th>节点</th><th>线路类型</th><th>21:40–21:58</th><th>21:58–22:16</th><th>22:16–22:34</th><th>22:34–22:52</th><th>22:52–23:10</th></tr></thead>
+  <tbody>
+    <tr><td>香港 IPLC-01</td><td>IPLC</td><td class="good">31ms</td><td class="good">32ms</td><td class="good">32ms</td><td class="good">33ms</td><td class="good">32ms</td></tr>
+    <tr><td>香港 IEPL-02</td><td>IEPL</td><td class="good">37ms</td><td class="good">38ms</td><td class="good">39ms</td><td class="good">40ms</td><td class="good">38ms</td></tr>
+    <tr><td>日本 IEPL-04</td><td>IEPL</td><td class="good">53ms</td><td class="good">54ms</td><td>55ms</td><td>57ms</td><td class="good">54ms</td></tr>
+    <tr><td>新加坡 IPLC-03</td><td>IPLC</td><td>60ms</td><td>61ms</td><td>62ms</td><td>63ms</td><td>61ms</td></tr>
+    <tr><td>香港 中转-05</td><td>BGP 中转</td><td>43ms</td><td class="mid">46ms</td><td class="mid">51ms</td><td class="mid">53ms</td><td class="mid">47ms</td></tr>
+    <tr><td>美国 中转-06</td><td>BGP 中转</td><td>172ms</td><td class="mid">181ms</td><td class="mid">196ms</td><td class="bad">212ms</td><td class="bad">186ms</td></tr>
+  </tbody>
+</table>
+<p>看第三列和第五列的差。香港 IPLC-01 从头到尾只有 2ms 的波动，这个数字已经低于测量的误差范围——等于说明它没变。而香港中转-05 在最挤的窗口里拉到了 53ms，比开场多了 10ms，肉眼上表现为网页首屏会“顿一下”再出来。美国中转-06 则直接飙到 212ms，这个延迟已经影响到登录状态保持。</p>
+
+<h2 id="s4">四、28 个节点完整清单与协议</h2>
+<p>耐思云目前的节点构成固定为 28 个，增长很慢。原因在上一段已经说了：加机房要跑两周压测。下面是完整清单。</p>
+<table class="tb">
+  <thead><tr><th>方向</th><th>数量</th><th>线路类型</th><th>协议</th><th>主要用途</th></tr></thead>
+  <tbody>
+    <tr><td>香港</td><td>12</td><td>IPLC 6 / IEPL 4 / BGP 中转 2</td><td>VLESS + REALITY、Hysteria2</td><td>主力，网页与视频，游戏也能用</td></tr>
+    <tr><td>日本</td><td>5</td><td>IEPL 4 / BGP 中转 1</td><td>VLESS + REALITY</td><td>低延迟游戏、PSN 商店</td></tr>
+    <tr><td>新加坡</td><td>5</td><td>IPLC 4 / BGP 中转 1</td><td>VLESS + REALITY、Hysteria2</td><td>AI 类服务、东南亚区内容</td></tr>
+    <tr><td>美国</td><td>3</td><td>IPLC 2 / BGP 中转 1</td><td>VLESS + REALITY</td><td>美国区商店、开发文档</td></tr>
+    <tr><td>台湾</td><td>3</td><td>IEPL 3</td><td>VLESS + REALITY</td><td>繁体内容、部分日区流媒体</td></tr>
+  </tbody>
+</table>
+<p>协议上用 VLESS 加 REALITY 为主，部分地区叠加 Hysteria2 应对 UDP 被限速的情况。对使用者的实际影响只有一个：尽量不要把客户端的 TLS 指纹改得花里胡哨，默认的就行，改多了反而增加被识别的概率。</p>
+
+<h2 id="s5">五、你自己怎么验证：四条能当天跑完的方法</h2>
+<p>我们给的数据你可以不信，下面四条方法任何人在自己机器上都能复现，跑完 20 分钟就知道一条线路的真实水平。</p>
+
+<div class="steps">
+  <div class="step"><div class="n">1</div><div>
+    <h3>别在晚上七点前测</h3>
+    <p>白天任何线路都能跑到带宽上限。真正的信号出现在 21:00 之后，尤其是 21:30 到 22:30 这半小时。挑一个工作日的这个时间段测，结果才有参考价值。</p>
+  </div></div>
+  <div class="step"><div class="n">2</div><div>
+    <h4>看 20 次连续 TCP 握手的中位数，不看单次</h4>
+    <p>单次 ping 会被临时的排队放大。连续 20 次取中位数，再看最大值和最小值的差。差值超过 15ms，说明这条线在共享拥塞，专线不会出现这种情况。</p>
+  </div></div>
+  <div class="step"><div class="n">3</div><div>
+    <h4>拿一个持续 10 分钟的下载看丢包</h4>
+    <p>国内大量轻量云对大流量 ICMP 做了整形，ping 出来的丢包是假的。真正的丢包要用长时传输看：从节点拉一个 500MB 大文件，观察平均速度是否在中途出现断崖式下跌。</p>
+  </div></div>
+  <div class="step"><div class="n">4</div><div>
+    <h4>验 4K 首片比测速更准</h4>
+    <p>带宽够不代表体验好。YouTube 2160p 的首片时间把 DNS、TLS 握手、首包、缓冲串在一起，2.5 秒内属于正常，超过 4 秒就说明链路上有环节在排队。</p>
+  </div></div>
+</div>
+
+<h2 id="s6">六、两个难看的数据，以及为什么还留着它们</h2>
+<p>香港中转-05 和美国中转-06 在这 90 分钟里表现都不算好：分别丢 1.8% 和 3.4%，22:10 之后的瞬时丢包摸到 4.7% 和 6.1%。我们没把它们下架，原因很直接——<strong>它们存在的意义就是在专线维护期间顶上去</strong>。当香港 IPLC 组需要切链路时，这两个节点能保证用户还有网可上，代价是那段时间视频会转圈。</p>
+<p>如果你买套餐只是为了省钱，用中转节点刷网页、看 1080p 完全够；如果要开视频会议、跑远程桌面、长时间挂下载，还是老老实实选专线。<a href="./guide-subscribe.html">开通指南</a>里有一张按使用场景选节点的表，可以直接对着挑。</p>
+
+<div class="cta-box">
+  <h3>想自己跑一遍这 90 分钟？</h3>
+  <p>注册后自动发放 3 天 5GB 试用额度，专线节点全部可选，不限速。测完觉得不合适，到期自动结束，不会扣费。</p>
+  <a class="btn" href="./guide-subscribe.html">领取试用并查看节点清单</a>
+</div>
+
+<h2 id="s7">七、关于 IEPL 和 IPLC，几个被说反了的概念</h2>
+<p>搜索这两个词，能看到大量把两者混着用的解释。这里只讲对使用有影响的部分。</p>
+<h3>IEPL 与 IPLC 都是端到端专线</h3>
+<p>两者都是从本地运营商 POP 点直接拉进落地机房，不经过公网国际出口，因此不受国际出口拥塞影响。真正的区别在业务形态上：IPLC 更老、覆盖更广、价格按电路计费；IEPL 是后来在以太网体系下做的，带宽升级灵活、单价略低。对使用者的体感差别主要体现在同机房内的抖动上，都在可接受范围。</p>
+<h3>“中转”不等于劣质</h3>
+<p>中转的问题不在技术，在它走公网，所以受制于国际出口的拥塞。同一个中转节点，凌晨两点可能比专线还快。这也是我们不建议只看白天数据的原因。</p>
+<h3>专线也会坏</h3>
+<p>专线不丢包，不代表不会中断。光纤被挖断、上游机房断电，这些都会发生。判断一家服务商好不好，看的是<strong>恢复时长和公告质量</strong>，不是“从不故障”。耐思云的值班组要求在故障发生后 90 秒内切换链路，并在 24 小时内给出书面原因——这条承诺写在<a href="./faq.html">常见问题</a>里，可以逐条对照。</p>
+
+<div class="related">
+  <h2>继续往下读</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">开通</span><h3><a href="./guide-subscribe.html">耐思云怎么开通：套餐怎么选、三条订阅链接有什么区别</a></h3><p>流量档位、设备数、试用规则，以及订阅链接的参数含义。</p></div>
+    <div class="card"><span class="tag">配置</span><h3><a href="./setup-clash-verge.html">Clash Verge Rev 导入耐思云订阅的四个必改项</a></h3><p>安装、导入、TUN 授权与一段可以直接抄的 YAML。</p></div>
+    <div class="card"><span class="tag">解锁</span><h3><a href="./unlock-chatgpt-streaming.html">ChatGPT 报 Unusual activity 时的三种自查</a></h3><p>分清是节点 IP 问题还是 DNS 泄漏问题。</p></div>
+  </div>
+</div>
+
+</article>
+
+<aside class="sidebar">
+  <div class="sbox">
+    <h3>本文目录</h3>
+    <ol>
+      <li><a href="#s1">先说结论</a></li>
+      <li><a href="#s2">测试环境与方法</a></li>
+      <li><a href="#s3">整晚 RTT 曲线</a></li>
+      <li><a href="#s4">节点清单与协议</a></li>
+      <li><a href="#s5">四条自查方法</a></li>
+      <li><a href="#s6">两个难看的数据</a></li>
+      <li><a href="#s7">被说反的概念</a></li>
+    </ol>
+  </div>
+  <div class="sbox">
+    <h3>关键数据</h3>
+    <p>采样 90 分钟 · 28 个节点<br>专线最低均值 31ms<br>专线最高丢包 0.2%<br>中转最高丢包 3.4%（峰值 6.1%）</p>
+  </div>
+  <div class="sbox">
+    <h3>下一步</h3>
+    <p style="margin-bottom:10px">看完想自己测的，注册就能拿到专线全量节点。</p>
+    <a class="btn" href="./guide-subscribe.html">领取 3 天试用</a>
+  </div>
+</aside>
+</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>耐思云 · Naisi Cloud</h4>
+        <p>专做 IEPL/IPLC 专线的机场服务，目前 28 个节点。站内延迟与丢包数据来自值班组实测，采样时间和测试环境写在对应表格上方。</p>
+      </div>
+      <div>
+        <h4>使用文档</h4>
+        <ul>
+          <li><a href="./guide-subscribe.html">开通与套餐选择</a></li>
+          <li><a href="./setup-clash-verge.html">Clash Verge 配置</a></li>
+          <li><a href="./setup-shadowrocket.html">Shadowrocket 配置</a></li>
+          <li><a href="./unlock-chatgpt-streaming.html">解锁与 DNS 自查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解线路</h4>
+        <ul>
+          <li><a href="./review-iepl-iplc.html">IEPL / IPLC 评测</a></li>
+          <li><a href="./faq.html">常见问题</a></li>
+          <li><a href="./sitemap.xml">站点地图</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 耐思云（naisiyun.com.cn）· 延迟数据误差 ±3ms</span>
+      <span>本页含广告内容，广告位置已标注</span>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay" hidden>
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="./assets/img/ad-popup.jpg" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer" data-fb="1">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>
